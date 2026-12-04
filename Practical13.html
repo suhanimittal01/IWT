@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Card Layout</title>
+  <style>
+    * { box-sizing: border-box; }
+ 
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      margin: 0;
+      padding: 30px;
+    }
+ 
+    .card {
+      width: 280px;
+      height: 400px;
+      background-color: #ffffff;
+      border: 2px solid #1976d2;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px auto;
+      text-align: center;
+      overflow: hidden;
+    }
+ 
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+ 
+    .card h3 { margin: 8px 0; color: #0d47a1; }
+    .card p  { margin: 6px 0; color: #555; font-size: 14px; }
+ 
+    .price {
+      display: inline-block;
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      padding: 6px 16px;
+      margin: 10px 0;
+      border: 1px dashed #2e7d32;
+      font-weight: bold;
+    }
+ 
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #1976d2;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+ 
+    /* content-box comparison */
+    .compare {
+      width: 280px;
+      padding: 20px;
+      border: 5px solid #d32f2f;
+      margin: 10px auto;
+      background: #ffebee;
+    }
+    .content-box { box-sizing: content-box; }  /* total width = 280 + 40 + 10 = 330px */
+    .border-box  { box-sizing: border-box; }   /* total width = 280px */
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="https://picsum.photos/id/119/300/200" alt="Wireless headphones">
+    <h3>Wireless Headphones</h3>
+    <p>Noise cancelling, 30 hours battery life and comfortable fit.</p>
+    <span class="price">Rs. 2,499</span>
+    <button class="btn">Add to Cart</button>
+  </div>
+ 
+  <div class="compare content-box">box-sizing: content-box (total 330px)</div>
+  <div class="compare border-box">box-sizing: border-box (total 280px)</div>
+</body>
+</html>
