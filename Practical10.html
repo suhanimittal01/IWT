@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Student Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 18px; line-height: 1.6;
+           color: #1b1b1b; background: #ffffff; margin: 0; }
+    .skip-link { position: absolute; left: -999px; background: #000; color: #fff; padding: 8px; }
+    .skip-link:focus { left: 10px; top: 10px; }
+    header, main, footer { max-width: 850px; margin: auto; padding: 12px 16px; }
+    header { background: #0b3d91; color: #fff; max-width: 100%; }
+    nav a { color: #fff; margin-right: 16px; }
+    a:focus, button:focus, input:focus, select:focus, textarea:focus {
+      outline: 3px solid #ff9800; outline-offset: 2px; }
+    fieldset { border: 1px solid #555; margin-bottom: 14px; }
+    label { font-weight: bold; }
+    input[type=text], input[type=email], textarea { width: 100%; padding: 8px; }
+    button { background: #0b3d91; color: #fff; padding: 10px 20px; border: 0; font-size: 18px; }
+    .req { color: #b00020; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+ 
+  <header>
+    <h1>Chitkara Student Portal</h1>
+    <nav aria-label="Main navigation">
+      <a href="#main">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#help">Help Desk</a>
+    </nav>
+  </header>
+ 
+  <main id="main">
+    <section id="courses" aria-labelledby="ch">
+      <h2 id="ch">Our Courses</h2>
+      <figure>
+        <img src="https://picsum.photos/id/20/360/200" width="360" height="200"
+             alt="Students working together in a computer lab">
+        <figcaption>Students working in the computer lab</figcaption>
+      </figure>
+      <p>Select a course and contact the help desk for any query.</p>
+    </section>
+ 
+    <section id="help" aria-labelledby="hh">
+      <h2 id="hh">Help Desk Form</h2>
+      <p><span class="req">*</span> indicates a required field</p>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Personal Details</legend>
+          <p>
+            <label for="n">Full name <span class="req">*</span></label>
+            <input type="text" id="n" name="n" required aria-required="true"
+                   autocomplete="name">
+          </p>
+          <p>
+            <label for="e">Email address <span class="req">*</span></label>
+            <input type="email" id="e" name="e" required aria-required="true"
+                   autocomplete="email" aria-describedby="ehelp">
+            <small id="ehelp">We will reply on this address.</small>
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>Query Type</legend>
+          <input type="radio" id="q1" name="q" value="fee" checked>
+          <label for="q1">Fee</label>
+          <input type="radio" id="q2" name="q" value="exam">
+          <label for="q2">Examination</label>
+          <input type="radio" id="q3" name="q" value="other">
+          <label for="q3">Other</label>
+        </fieldset>
+        <p>
+          <label for="m">Your message</label>
+          <textarea id="m" name="m" rows="4"></textarea>
+        </p>
+        <button type="submit">Send Message</button>
+      </form>
+      <p role="status" aria-live="polite" id="status"></p>
+    </section>
+  </main>
+ 
+  <footer>
+    <p>&copy; 2026 Chitkara University | <a href="#main">Back to top</a></p>
+  </footer>
+</body>
+</html>
