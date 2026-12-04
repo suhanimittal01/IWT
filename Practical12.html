@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profile - Selectors</title>
+  <style>
+    /* Universal selector */
+    * { box-sizing: border-box; }
+ 
+    /* Inheritance: children of body inherit font and colour */
+    body { font-family: Arial, sans-serif; color: #333; background: #fafafa; margin: 20px; }
+ 
+    /* Element selector */
+    h1 { color: #0b3d91; }
+ 
+    /* Group selector */
+    h2, h3 { color: #b71c1c; }
+ 
+    /* Class selector */
+    .card { background: #fff; border: 1px solid #ccc; padding: 15px; width: 420px; }
+ 
+    /* ID selector */
+    #name { font-size: 26px; font-weight: bold; }
+ 
+    /* Descendant selector */
+    .card p { margin: 6px 0; }
+ 
+    /* Child selector */
+    .card > ul { list-style-type: square; }
+ 
+    /* Adjacent sibling selector */
+    h2 + p { font-style: italic; }
+ 
+    /* Attribute selectors */
+    a[target="_blank"] { color: green; }
+    input[type="text"] { border: 2px solid #0b3d91; padding: 4px; }
+ 
+    /* Combined selector (element + class) */
+    p.highlight { background: #fff59d; }
+ 
+    /* Specificity demonstration */
+    p { color: blue; }                 /* specificity 1   */
+    .special { color: green; }         /* specificity 10  */
+    #final { color: red; }             /* specificity 100 */
+  </style>
+</head>
+<body>
+  <h1>Student Profile</h1>
+  <div class="card">
+    <h2>Personal Details</h2>
+    <p id="name">Suhani Mittal</p>
+    <p>Roll No: 2610991064</p>
+    <p class="highlight">Programme: B.E. (CSE), Semester 1</p>
+ 
+    <h3>Interests</h3>
+    <ul>
+      <li>Web Development</li>
+      <li>Programming</li>
+    </ul>
+ 
+    <h3>Specificity Test</h3>
+    <p>Element selector: blue text</p>
+    <p class="special">Class selector wins over element: green text</p>
+    <p class="special" id="final">ID selector wins over class: red text</p>
+    <p class="special" style="color: purple;">Inline style wins over ID: purple text</p>
+ 
+    <p><a href="https://www.chitkara.edu.in" target="_blank">University Website</a></p>
+    <input type="text" placeholder="Attribute selector example">
+  </div>
+</body>
+</html>
