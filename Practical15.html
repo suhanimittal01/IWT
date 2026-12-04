@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily News Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 100%; }
+    body { font-family: Georgia, serif; line-height: 1.6; background: #f2f2f2; color: #222; }
+ 
+    header { background: #111; color: #fff; text-align: center; padding: 4vh 4vw; }
+    header h1 { font-size: 8vw; }            /* viewport unit */
+ 
+    nav { background: #c62828; display: flex; flex-direction: column; }
+    nav a { color: #fff; text-decoration: none; padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.3); }
+ 
+    .wrapper { width: 94%; margin: 1.5rem auto; display: flex; flex-direction: column; gap: 1.2rem; }
+    .story { background: #fff; padding: 1rem; border-radius: 6px; }
+    .story img { width: 100%; height: auto; border-radius: 4px; }
+    .story h2 { font-size: 1.3rem; margin: 0.6rem 0; }
+    .story p { font-size: 1rem; color: #444; }
+    aside { background: #fff3e0; padding: 1rem; border-radius: 6px; }
+    footer { background: #111; color: #fff; text-align: center; padding: 1rem; }
+ 
+    /* Tablet: 768px and above */
+    @media (min-width: 768px) {
+      header h1 { font-size: 3rem; }
+      nav { flex-direction: row; justify-content: center; }
+      nav a { border-bottom: none; }
+      .wrapper { flex-direction: row; flex-wrap: wrap; }
+      .story { flex: 1 1 45%; }
+      aside { flex: 1 1 100%; }
+    }
+ 
+    /* Desktop: 1024px and above */
+    @media (min-width: 1024px) {
+      .wrapper { width: 85%; max-width: 1200px; }
+      .story { flex: 1 1 30%; }
+      aside { flex: 0 0 22%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Daily Chronicle</h1>
+    <p>Your window to the world</p>
+  </header>
+ 
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">India</a>
+    <a href="#">Technology</a>
+    <a href="#">Sports</a>
+    <a href="#">Entertainment</a>
+  </nav>
+ 
+  <main class="wrapper">
+    <article class="story">
+      <img src="https://picsum.photos/id/1011/500/300" alt="Mountain landscape">
+      <h2>Tourism Season Begins in the Hills</h2>
+      <p>Thousands of visitors are arriving as the winter season begins.</p>
+    </article>
+    <article class="story">
+      <img src="https://picsum.photos/id/1/500/300" alt="Laptop and coffee">
+      <h2>New Tech Park Announced</h2>
+      <p>The state announces a new technology park to create thousands of jobs.</p>
+    </article>
+    <article class="story">
+      <img src="https://picsum.photos/id/1058/500/300" alt="Football stadium">
+      <h2>Local Team Wins the Final</h2>
+      <p>A thrilling last-minute goal gave the home team the championship.</p>
+    </article>
+    <aside>
+      <h3>Trending</h3>
+      <ul>
+        <li>Weather alert for northern India</li>
+        <li>Stock market closes higher</li>
+        <li>Film festival begins</li>
+      </ul>
+    </aside>
+  </main>
+ 
+  <footer>&copy; 2026 The Daily Chronicle</footer>
+</body>
+</html>
