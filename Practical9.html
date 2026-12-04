@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fb; }
+    nav { background: #b71c1c; padding: 14px; }
+    nav a { color: white; text-decoration: none; margin-right: 20px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .container { width: 80%; margin: 20px auto; }
+    .card { background: white; padding: 20px; margin-bottom: 20px;
+            border: 1px solid #ddd; border-radius: 8px; }
+    h2 { color: #b71c1c; margin-top: 0; }
+    label { font-weight: bold; }
+    input, textarea { width: 100%; padding: 8px; margin: 6px 0 12px 0; }
+    .btn { background: #b71c1c; color: white; border: none; padding: 10px 20px;
+           border-radius: 5px; }
+    .btn:hover { background: #8e1515; }
+    .success { background: #e6f4ea; color: #1e6b34; padding: 10px; border-radius: 5px; }
+    .error { background: #fdecea; color: #a1241b; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#notices">Notices</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#contact">Contact</a>
+  </nav>
+ 
+  <div class="container">
+    <div class="card" id="home">
+      <h2>Welcome, Student!</h2>
+      <p>View notices, give feedback and contact the administration from one place.</p>
+      <a href="#feedback"><button class="btn">Give Feedback</button></a>
+    </div>
+ 
+    <div class="card" id="notices">
+      <h2>Latest Notices</h2>
+      <ul>
+        <li>CAT 1 will be held in the first week of October.</li>
+        <li>Lab file submission: 15 December 2026.</li>
+        <li>Tech Fest registrations are open.</li>
+      </ul>
+    </div>
+ 
+    <div class="card" id="feedback">
+      <h2>Feedback Form</h2>
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <label for="msg">Your Feedback</label>
+        <textarea id="msg" rows="4" placeholder="Write your feedback here" required></textarea>
+        <button type="submit" class="btn">Submit</button>
+      </form>
+      <br>
+      <p class="success">Success: Your feedback has been submitted.</p>
+      <p class="error">Error: Please fill in all the fields.</p>
+    </div>
+ 
+    <div class="card" id="contact">
+      <h2>Contact</h2>
+      <p>Email: support@chitkara.edu.in | Phone: 01762-507084</p>
+    </div>
+  </div>
+</body>
+</html>
