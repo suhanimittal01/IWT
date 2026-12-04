@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transforms, Transitions and Animations</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #101820; color: #fff;
+           margin: 0; padding: 20px; text-align: center; }
+    h1 { animation: slideDown 1s ease-out; }
+    h2 { color: #ffd54f; margin-top: 40px; }
+ 
+    /* Transition + transform on image */
+    .img-box img {
+      width: 260px; border-radius: 10px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .img-box img:hover {
+      transform: scale(1.15) rotate(4deg);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.35);
+    }
+ 
+    /* Button transition */
+    .btn {
+      background: #00acc1; color: #fff; border: 0; padding: 12px 28px;
+      border-radius: 30px; font-size: 16px; cursor: pointer;
+      transition: background 0.4s, transform 0.3s, letter-spacing 0.3s;
+    }
+    .btn:hover { background: #ff7043; transform: translateY(-5px); letter-spacing: 2px; }
+ 
+    /* Card flip-style transform */
+    .cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .card {
+      width: 180px; padding: 25px 10px; background: #263238; border-radius: 10px;
+      transition: transform 0.4s;
+    }
+    .card:nth-child(1):hover { transform: rotate(-8deg); }
+    .card:nth-child(2):hover { transform: skewX(-12deg); }
+    .card:nth-child(3):hover { transform: translateY(-15px) scale(1.08); }
+ 
+    /* Keyframe animations */
+    .ball {
+      width: 60px; height: 60px; background: #ef5350; border-radius: 50%;
+      margin: 20px auto; animation: bounce 1.2s infinite ease-in-out;
+    }
+    .loader {
+      width: 50px; height: 50px; border: 6px solid #444; border-top-color: #4fc3f7;
+      border-radius: 50%; margin: 20px auto; animation: spin 1s linear infinite;
+    }
+    .pulse { display: inline-block; padding: 12px 30px; background: #66bb6a;
+             border-radius: 8px; animation: pulse 1.5s infinite; }
+ 
+    @keyframes slideDown {
+      from { transform: translateY(-60px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-40px); }
+    }
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.12); background: #43a047; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS Transforms, Transitions &amp; Animations</h1>
+ 
+  <h2>Image Hover (transition + transform)</h2>
+  <div class="img-box"><img src="https://picsum.photos/id/237/400/260" alt="Puppy"></div>
+ 
+  <h2>Button Hover</h2>
+  <button class="btn">Hover over me</button>
+ 
+  <h2>Cards (rotate, skew, translate)</h2>
+  <div class="cards">
+    <div class="card">Rotate</div>
+    <div class="card">Skew</div>
+    <div class="card">Translate + Scale</div>
+  </div>
+ 
+  <h2>Keyframe Animations</h2>
+  <div class="ball"></div>
+  <div class="loader"></div>
+  <div class="pulse">Pulsing Badge</div>
+</body>
+</html>
