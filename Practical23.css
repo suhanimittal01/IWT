@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Technologies Project</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Suhani Mittal's Portfolio</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>   <!-- fixed: was abuot.html -->
+      <a href="projects.html">Projects</a>
+    </nav>
+  </header>
+ 
+  <main>
+    <section>
+      <h2>Latest Update</h2>
+      <!-- Content updated -->
+      <p>December 2026: Added the new <strong>Tech Fest</strong> project page.</p>
+      <img src="images/project.webp" width="400" height="250"
+           alt="Screenshot of the Tech Fest project">   <!-- fixed: alt added -->
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <form action="#" method="post">
+        <label for="mail">Email:</label>   <!-- fixed: label added -->
+        <input type="email" id="mail" name="mail" required>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+ 
+  <footer>&copy; 2026 Suhani Mittal</footer>
+</body>
+</html>
+css/style.css (after maintenance)
+body { font-family: Arial, sans-serif; margin: 0; color: #222; line-height: 1.6; }
+header { background: #0b3d91; color: #fff; padding: 16px; }   /* contrast ratio fixed */
+nav a { color: #fff; margin-right: 14px; }
+nav a:focus, button:focus, input:focus { outline: 3px solid #ffb300; }
+main { padding: 16px; max-width: 900px; margin: auto; }
+img { max-width: 100%; height: auto; }
+ 
+@media (max-width: 600px) {
+  nav a { display: block; padding: 8px 0; }
+}
