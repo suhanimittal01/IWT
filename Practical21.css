@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Fest 2026 - Event Page</title>
+  <meta name="description" content="Annual Tech Fest 2026 at Chitkara University.">
+ 
+  <!-- Preload the important resources -->
+  <link rel="preload" href="css/style.min.css" as="style">
+  <link rel="preload" href="images/banner-1200.webp" as="image">
+  <link rel="stylesheet" href="css/style.min.css">
+</head>
+<body>
+  <header class="banner">
+    <!-- Responsive, compressed banner image -->
+    <img src="images/banner-1200.webp"
+         srcset="images/banner-480.webp 480w,
+                 images/banner-800.webp 800w,
+                 images/banner-1200.webp 1200w"
+         sizes="(max-width: 600px) 480px, (max-width: 1000px) 800px, 1200px"
+         width="1200" height="400" alt="Tech Fest 2026 banner">
+    <h1>Tech Fest 2026</h1>
+  </header>
+ 
+  <main>
+    <section class="gallery">
+      <h2>Gallery</h2>
+      <!-- Lazy loading for below-the-fold images -->
+      <img src="images/g1.webp" width="300" height="200" loading="lazy" alt="Hackathon">
+      <img src="images/g2.webp" width="300" height="200" loading="lazy" alt="Robotics show">
+      <img src="images/g3.webp" width="300" height="200" loading="lazy" alt="Dance night">
+    </section>
+ 
+    <section>
+      <h2>Highlights Video</h2>
+      <video width="640" height="360" controls preload="none" poster="images/poster.webp">
+        <source src="media/highlights.webm" type="video/webm">
+        <source src="media/highlights.mp4" type="video/mp4">
+      </video>
+    </section>
+  </main>
+ 
+  <footer><p>&copy; 2026 Chitkara University</p></footer>
+</body>
+</html>
+
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif}.banner{position:relative}.banner img{width:100%;height:auto;display:block}.banner h1{position:absolute;bottom:10%;left:5%;color:#fff;font-size:clamp(1.5rem,5vw,3rem)}.gallery{display:flex;flex-wrap:wrap;gap:10px;padding:10px}.gallery img{flex:1 1 280px;max-width:100%;height:auto}video{max-width:100%;height:auto}footer{background:#111;color:#fff;text-align:center;padding:12px}
