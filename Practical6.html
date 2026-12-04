@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration</title>
+</head>
+<body>
+  <h1>Online Student Registration</h1>
+  <form action="#" method="post">
+    <p>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name">
+    </p>
+    <p>
+      <label for="email">Email:</label>
+      <input type="text" id="email" name="email" placeholder="Enter your email">
+    </p>
+    <p>
+      <label for="pass">Password:</label>
+      <input type="password" id="pass" name="pass">
+    </p>
+    <p>Gender:
+      <input type="radio" id="m" name="gender" value="male"><label for="m">Male</label>
+      <input type="radio" id="f" name="gender" value="female"><label for="f">Female</label>
+      <input type="radio" id="o" name="gender" value="other"><label for="o">Other</label>
+    </p>
+    <p>Hobbies:
+      <input type="checkbox" name="hobby" value="coding"> Coding
+      <input type="checkbox" name="hobby" value="music"> Music
+      <input type="checkbox" name="hobby" value="sports"> Sports
+    </p>
+    <p>
+      <label for="course">Course:</label>
+      <select id="course" name="course">
+        <option value="">-- Select --</option>
+        <option value="cse">B.E. CSE</option>
+        <option value="ece">B.E. ECE</option>
+        <option value="me">B.E. Mechanical</option>
+      </select>
+    </p>
+    <p>
+      <label for="address">Address:</label><br>
+      <textarea id="address" name="address" rows="4" cols="40"></textarea>
+    </p>
+    <button type="submit">Register</button>
+    <button type="reset">Clear</button>
+  </form>
+</body>
+</html>
