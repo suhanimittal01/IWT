@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehfil After Midnight</title>
+  <style>
+    /* 1. VARIABLES: colours stored once, used everywhere */
+    :root {
+      --bg: #160e0a;
+      --card: #241610;
+      --gold: #e6c280;
+      --cream: #f3eadc;
+      --muted: #bfa992;
+      --border: #6e351e;
+    }
+
+    /* 2. RESET + BASE */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #2a1b14, var(--bg) 70%);
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* 3. STICKY HEADER + NAV */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #140c08;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* 4. HERO */
+    .hero {
+      text-align: center;
+      padding: 50px 0 20px;
+    }
+
+    .eyebrow {
+      color: #c84b31;
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-style: italic;
+      font-weight: normal;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin: 10px 0;
+    }
+
+    .hero-subtitle {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    /* 5. SHELVES + CARDS (Flexbox) */
+    .shelf-section {
+      padding-bottom: 50px;
+    }
+
+    .shelf-title {
+      font-style: italic;
+      font-weight: normal;
+      color: var(--gold);
+      border-bottom: 1px solid #3a261b;
+      padding-bottom: 8px;
+      margin: 40px 0 20px;
+    }
+
+    .vinyl-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .record-card {
+      width: 330px;
+      padding: 22px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-bottom: 6px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .record-card:hover {
+      transform: translateY(-5px);
+      border-color: #c84b31;
+    }
+
+    /* 6. DISC + SLEEVE (position, z-index, transition) */
+    .vinyl-stage {
+      position: relative;
+      width: 280px;
+      height: 190px;
+      margin: 0 auto 20px;
+    }
+
+    .vinyl-disc {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 1;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #0e0c0b 0px, #0e0c0b 2px, #2a2420 3px, #120f0d 4px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+      transition: transform 0.6s ease;
+    }
+
+    /* centre label made with a pseudo-element */
+    .vinyl-disc::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* tiny hole in the middle */
+    .vinyl-disc::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--bg);
+      transform: translate(-50%, -50%);
+    }
+
+    .album-sleeve {
+      position: relative;
+      z-index: 2;
+      width: 190px;
+      height: 190px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(243, 234, 220, 0.25);
+      box-shadow: 5px 6px 15px rgba(0, 0, 0, 0.7);
+      transition: transform 0.4s;
+    }
+
+    /* the hover effect: disc slides out and spins, sleeve tilts */
+    .record-card:hover .vinyl-disc {
+      transform: translateX(85px) rotate(145deg);
+    }
+
+    .record-card:hover .album-sleeve {
+      transform: rotate(-3deg);
+    }
+
+    .sleeve-tag {
+      font-family: Arial, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+    }
+
+    .sleeve-title {
+      font-style: italic;
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+
+    /* 7. ONE COLOUR PER ARTIST: sleeve + disc label */
+    .album-sleeve.miki     { background: linear-gradient(160deg, #27153b, #831843); }
+    .album-sleeve.nusrat   { background: linear-gradient(160deg, #4a0e17, #9b1c24); }
+    .album-sleeve.jagjit   { background: linear-gradient(160deg, #062c24, #115e59); }
+    .album-sleeve.manak    { background: linear-gradient(160deg, #431407, #b45309); }
+    .album-sleeve.chamkila { background: linear-gradient(160deg, #451018, #c2410c); }
+    .album-sleeve.mj       { background: linear-gradient(160deg, #1c1917, #78350f); }
+    .album-sleeve.sade     { background: linear-gradient(160deg, #1c1412, #4a2518); }
+
+    .vinyl-disc.miki::before     { background: radial-gradient(circle, #f9a8d4, #9d174d); }
+    .vinyl-disc.nusrat::before   { background: radial-gradient(circle, #e05a47, #7f1d1d); }
+    .vinyl-disc.jagjit::before   { background: radial-gradient(circle, #6ee7b7, #064e3b); }
+    .vinyl-disc.manak::before    { background: radial-gradient(circle, #f6ad55, #9c4221); }
+    .vinyl-disc.chamkila::before { background: radial-gradient(circle, #fde047, #b45309); }
+    .vinyl-disc.mj::before       { background: radial-gradient(circle, #fde047, #92400e); }
+    .vinyl-disc.sade::before     { background: radial-gradient(circle, #f3e5ab, #78350f); }
+
+    /* 8. TEXT UNDER THE RECORD */
+    .record-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .record-meta h3 {
+      font-weight: normal;
+      font-size: 1.1rem;
+    }
+
+    .genre-badge {
+      font-family: Arial, sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .artist {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.9rem;
+      margin: 4px 0 14px;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    /* 9. LINER NOTES (CSS Grid) + FOOTER */
+    .notes-section {
+      padding: 40px 0 60px;
+      border-top: 1px solid #3a261b;
+    }
+
+    .notes-section h2 {
+      text-align: center;
+      font-style: italic;
+      font-weight: normal;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .note-box {
+      background-color: #1d120c;
+      border: 1px solid #3f291e;
+      border-left: 4px solid #9b1c24;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .note-box h3 {
+      font-weight: normal;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .note-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 24px 0;
+      border-top: 1px solid #3a261b;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* 10. RESPONSIVE (media query) */
+    @media (max-width: 700px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .record-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Mehfil After Midnight</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#shelf">Listening Room</a></li>
+          <li><a href="#notes">Liner Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Tokyo City Pop • Qawwali • Ghazal • Punjab Folk • Soul</p>
+        <h1>Late-Night Analog Pressing Archive</h1>
+        <p class="hero-subtitle">
+          Slide a 33⅓ RPM pressing out of its sleeve. Paired vintage vinyl from Miki Matsubara,
+          Ustad Nusrat Fateh Ali Khan, Jagjit Singh, Mehdi Hassan, Kuldeep Manak,
+          Amar Singh Chamkila, Michael Jackson, and Sade.
+        </p>
+      </div>
+    </section>
+
+    <section id="shelf" class="container shelf-section">
+
+      <!-- Japanese City Pop — Miki Matsubara -->
+      <h2 class="shelf-title">Japanese City Pop — Miki Matsubara</h2>
+      <div class="vinyl-grid">
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc miki"></div>
+            <div class="album-sleeve miki">
+              <span class="sleeve-tag">TOKYO • 1979</span>
+              <span class="sleeve-title">Stay With<br>Me</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Mayonaka no Door (Stay With Me)</h3>
+            <span class="genre-badge">City Pop</span>
+          </div>
+          <p class="artist">Miki Matsubara • 45 RPM</p>
+          <audio controls preload="none" src="Stay With Me.mp3.mpeg"></audio>
+        </article>
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc miki"></div>
+            <div class="album-sleeve miki">
+              <span class="sleeve-tag">TOKYO • 1981</span>
+              <span class="sleeve-title">Neat na<br>Gogo Sanji</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Neat na Gogo Sanji</h3>
+            <span class="genre-badge">City Pop</span>
+          </div>
+          <p class="artist">Miki Matsubara • 45 RPM</p>
+          <audio controls preload="none" src="Neat Na Gogo Sanji.mp3.mpeg"></audio>
+        </article>
+      </div>
+
+      <!-- Sufi Qawwali — Ustad Nusrat Fateh Ali Khan -->
+      <h2 class="shelf-title">Sufi Qawwali — Ustad Nusrat Fateh Ali Khan</h2>
+      <div class="vinyl-grid">
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc nusrat"></div>
+            <div class="album-sleeve nusrat">
+              <span class="sleeve-tag">LYALLPUR • LP</span>
+              <span class="sleeve-title">Tumhein Dillagi<br>Bhool Jani</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Tumhein Dillagi</h3>
+            <span class="genre-badge">Qawwali</span>
+          </div>
+          <p class="artist">Ustad Nusrat Fateh Ali Khan • 33⅓ RPM</p>
+          <audio controls preload="none" src="Tumhe dilagi bhul jani padegi.mp3.mpeg"></audio>
+        </article>
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc nusrat"></div>
+            <div class="album-sleeve nusrat">
+              <span class="sleeve-tag">MEHFIL • LP</span>
+              <span class="sleeve-title">Unke Andaz<br>-e-Karam</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Unke Andaz-e-Karam</h3>
+            <span class="genre-badge">Qawwali</span>
+          </div>
+          <p class="artist">Ustad Nusrat Fateh Ali Khan • 33⅓ RPM</p>
+          <audio controls preload="none" src="Unke Andaz-E-Karam.mp3.mpeg"></audio>
+        </article>
+      </div>
+
+      <!-- Classic Ghazal — Jagjit Singh &amp; Mehdi Hassan -->
+      <h2 class="shelf-title">Classic Ghazal — Jagjit Singh &amp; Mehdi Hassan</h2>
+      <div class="vinyl-grid">
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc jagjit"></div>
+            <div class="album-sleeve jagjit">
+              <span class="sleeve-tag">GHAZAL • LP</span>
+              <span class="sleeve-title">Hothon Se<br>Chhu Lo Tum</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Hothon Se Chhu Lo Tum</h3>
+            <span class="genre-badge">Ghazal</span>
+          </div>
+          <p class="artist">Jagjit Singh • 33⅓ RPM</p>
+          <audio controls preload="none" src="Hothon se chulo tum.mp3.mpeg"></audio>
+        </article>
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc jagjit"></div>
+            <div class="album-sleeve jagjit">
+              <span class="sleeve-tag">MEHFIL • 1981</span>
+              <span class="sleeve-title">Rafta Rafta<br>Woh Meri</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Rafta Rafta Woh Meri</h3>
+            <span class="genre-badge">Ghazal</span>
+          </div>
+          <p class="artist">Mehdi Hassan • 33⅓ RPM</p>
+          <audio controls preload="none" src="Rafta Rafta.mp3.mpeg"></audio>
+        </article>
+      </div>
+
+      <!-- Punjabi Folk — Kuldeep Manak &amp; Amar Singh Chamkila -->
+      <h2 class="shelf-title">Punjabi Folk — Kuldeep Manak &amp; Amar Singh Chamkila</h2>
+      <div class="vinyl-grid">
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc manak"></div>
+            <div class="album-sleeve manak">
+              <span class="sleeve-tag">PUNJAB • 1982</span>
+              <span class="sleeve-title">Tere Tille<br>Ton</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Tere Tille Ton</h3>
+            <span class="genre-badge">Punjabi Folk</span>
+          </div>
+          <p class="artist">Kuldeep Manak • 33⅓ RPM</p>
+          <audio controls preload="none" src="Tere tune to.mp3.mpeg"></audio>
+        </article>
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc chamkila"></div>
+            <div class="album-sleeve chamkila">
+              <span class="sleeve-tag">PUNJAB • LP</span>
+              <span class="sleeve-title">Pehla<br>Lalkara</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Pehla Lalkara</h3>
+            <span class="genre-badge">Punjabi Folk</span>
+          </div>
+          <p class="artist">Amar Singh Chamkila • 33⅓ RPM</p>
+          <audio controls preload="none" src="Pehla Lalkara.mp3.mpeg"></audio>
+        </article>
+      </div>
+
+      <!-- Classic Pop &amp; Soul — Michael Jackson -->
+      <h2 class="shelf-title">Classic Pop &amp; Soul — Michael Jackson</h2>
+      <div class="vinyl-grid">
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc mj"></div>
+            <div class="album-sleeve mj">
+              <span class="sleeve-tag">EPIC • 1982</span>
+              <span class="sleeve-title">Billie<br>Jean</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Billie Jean</h3>
+            <span class="genre-badge">Classic Pop</span>
+          </div>
+          <p class="artist">Michael Jackson • 45 RPM</p>
+          <audio controls preload="none" src="Billie Jean.mp3.mpeg"></audio>
+        </article>
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc mj"></div>
+            <div class="album-sleeve mj">
+              <span class="sleeve-tag">EPIC • 1982</span>
+              <span class="sleeve-title">The Lady in<br>My Life</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>The Lady in My Life</h3>
+            <span class="genre-badge">Classic Soul</span>
+          </div>
+          <p class="artist">Michael Jackson • 33⅓ RPM</p>
+          <audio controls preload="none" src="Lady in my life.mp3.mpeg"></audio>
+        </article>
+      </div>
+
+      <!-- Velvet Soul — Sade -->
+      <h2 class="shelf-title">Velvet Soul — Sade</h2>
+      <div class="vinyl-grid">
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc sade"></div>
+            <div class="album-sleeve sade">
+              <span class="sleeve-tag">LONDON • 1984</span>
+              <span class="sleeve-title">Smooth<br>Operator</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>Smooth Operator</h3>
+            <span class="genre-badge">Sophisti-Pop</span>
+          </div>
+          <p class="artist">Sade • 45 RPM</p>
+          <audio controls preload="none" src="Smooth Operator.mp3.mpeg"></audio>
+        </article>
+        <article class="record-card">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc sade"></div>
+            <div class="album-sleeve sade">
+              <span class="sleeve-tag">LONDON • 1992</span>
+              <span class="sleeve-title">No Ordinary<br>Love</span>
+            </div>
+          </div>
+          <div class="record-meta">
+            <h3>No Ordinary Love</h3>
+            <span class="genre-badge">Velvet Soul</span>
+          </div>
+          <p class="artist">Sade • 33⅓ RPM</p>
+          <audio controls preload="none" src="No Ordinary Love.mp3.mpeg"></audio>
+        </article>
+      </div>
+
+    </section>
+
+    <section id="notes" class="container notes-section">
+      <h2>Pressing &amp; Sleeve Craft (Zero JavaScript)</h2>
+      <div class="notes-grid">
+        <div class="note-box">
+          <h3>1. Pure CSS Vinyl</h3>
+          <p>Round records use border-radius: 50% and a repeating-radial-gradient for the grooves.</p>
+        </div>
+        <div class="note-box">
+          <h3>2. Sleeve Slide</h3>
+          <p>The disc is absolutely positioned behind the sleeve using z-index, and slides out on hover.</p>
+        </div>
+        <div class="note-box">
+          <h3>3. Responsive Layout</h3>
+          <p>Flexbox wraps the cards, Grid lays out these notes, and a media query adapts to phones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mehfil After Midnight • Crafted with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
